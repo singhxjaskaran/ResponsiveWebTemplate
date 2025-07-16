@@ -1,0 +1,100 @@
+Act as a senior front-end engineer + product designer.
+Build a responsive React + Tailwind web-app that renders a ten-section Cloud-Security Assessment Report for Radius Synergy.
+Do not include build tooling boiler-plate (CRA / Vite etc.); focus on components, Tailwind classes, and sample JSON data.
+
+⸻
+
+1.⁠ ⁠📚  High-level structure
+	1.	<ReportWrapper> – full-width container, white background, subtle grey grid texture.
+	2.	<SideNav> – sticky left rail (collapsible on ≤1024 px) that deep-links to each section:
+	•	Executive Narrative
+	•	4-Pillar Radar
+	•	Clause Heat-Map
+	•	Top-10 Quick Wins
+	•	Risk & Cost Commentary
+	•	Methodology & Assurance
+	3.	All sections live inside <Section> components with an anchor id and fade-in on scroll (Framer Motion).
+
+⸻
+
+2.⁠ ⁠🏗️  Data schema (sample JSON under /data/report.json)
+
+{
+  "executiveNarrative": {
+    "mandateContext": "...",
+    "discoveredPosture": "...",
+    "leadershipImplications": "..."
+  },
+  "pillarScores": [
+    { "name": "Cloud Compliance & Governance", "score": 3 },
+    { "name": "DevSecOps & SDLC", "score": 2 },
+    { "name": "Cloud-Native App Security", "score": 3 },
+    { "name": "Infra Security & SecOps", "score": 2 }
+  ],
+  "clauses": [
+    { "clauseId": "MeitY-DC-TierIII", "label": "Tier III Indian DC",        "status": "implemented", "evidence": "aws-asset-123.pdf" },
+    { "clauseId": "CERT-IN-VAPT",     "label": "CERT-In VAPT audit",       "status": "partial",     "evidence": "zap-scan-456.html" },
+    { "clauseId": "Privacy-Opt-Out",  "label": "Opt-out consent workflow", "status": "missing",     "evidence": null },
+    …
+  ],
+  "quickWins": [
+    { "id": 1, "action": "Enable GuardDuty org-wide", "effort": "2 d", "owner": "Cloud Ops", "value": "↓ 8 % critical-risk exposure" },
+    …
+  ],
+  "riskCost": {
+    "auditPenalty": "₹ 1.2 Cr (projected)",
+    "breachExposure": "₹ 4.8 Cr (PII fines)",
+    "costOptimisation": "₹ 32 L/yr tool rationalisation"
+  },
+  "methodology": {
+    "scanners": ["OWASP ZAP v2.14.0", "kics v1.8"],
+    "scripts": ["evidence-pull.sh", "checksum.py"],
+    "checksumList": ["sha256:abcd...", …]
+  }
+}
+
+
+⸻
+
+3.⁠ ⁠🎨  Component spec & visuals
+
+Section	Component	Key UI / UX notes
+Executive Narrative	<NarrativeCard> × 3 stacked	Large serif headline, supporting paragraph, accent left border (border-l-4 border-emerald-600)
+4-Pillar Maturity Radar	<RadarChart> (recharts)	0-5 radial grid, segments tinted grey→red→amber→blue→green per score; tooltip shows score meaning (“Defined”, “Managed”…).
+Clause-Coverage Heat-Map	<HeatMapGrid>	Auto-grid; each cell: clause label + status pill.Statuses: Green #10b981, Amber #f59e0b, Red #ef4444. Click opens <EvidenceDrawer> with artefact link / scan preview.
+Top-10 Quick Wins	<WinsTable>	Columns: #
+Risk & Cost Commentary	<RiskPanel>	Three metric tiles (Audit, Breach, Cost) using stat cards: big rupee value + footnote.
+Methodology & Assurance	<Accordion>	Items: Tool versions, data-handling note, checksum list (monospace).
+
+
+⸻
+
+4.⁠ ⁠🌈  Styling & motion
+	•	Typography: font-inter, weights 400/600/700.
+	•	Colour system (Tailwind classes):
+	•	Success → emerald-600
+	•	Warning → amber-500
+	•	Danger → red-500
+	•	Neutral text slate-700, headings slate-900.
+	•	Motion: Framer fadeInUp (y +10, opacity 0 → 1 over 0.4 s) on section entry.
+	•	Accessibility: aria-label on icons/tooltips, contrast ≥ 4.5:1.
+
+⸻
+
+5.⁠ ⁠⚙️  Functional notes
+	1.	Download PDF button top-right: calls /api/exportPDF, which uses react-to-print or headless-chrome to export the current DOM into the original 10-page layout.
+	2.	State management: use Zustand for light, atomic stores (scores, clauses, quick wins).
+	3.	Auth/Evidence links: evidence links require signed S3 URLs; fetch via /api/signedUrl?key=....
+	4.	i18n ready: wrap text in react-i18next t('...') keys.
+	5.	Unit tests: add Jest + React Testing Library examples for <RadarChart> and <HeatMapGrid> interaction.
+
+⸻
+
+6.⁠ ⁠🚀  Deliverables
+	•	src/components/** per spec above.
+	•	src/data/report.json (sample).
+	•	Minimal App.jsx that imports ReportWrapper and feeds JSON.
+	•	README with npm i && npm run dev instructions.
+
+⸻
+
