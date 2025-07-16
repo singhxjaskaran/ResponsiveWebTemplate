@@ -122,17 +122,15 @@ export function ReportWrapper() {
             </div>
           </Section>
 
-          <Section id="radar" title="4-Pillar Maturity Radar">
-            <div className="bg-white rounded-lg border border-slate-200 p-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {report.pillarScores.map((pillar, index) => (
-                  <RadialGauge
-                    key={index}
-                    title={pillar.name}
-                    score={pillar.score}
-                  />
-                ))}
-              </div>
+          <Section id="radar" title="Control Status Overview">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              {(report.controlStatus || []).map((control, index) => (
+                <RadialGauge
+                  key={index}
+                  title={control.name}
+                  percentage={control.percentage}
+                />
+              ))}
             </div>
           </Section>
 

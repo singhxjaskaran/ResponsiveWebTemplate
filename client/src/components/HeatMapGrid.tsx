@@ -8,22 +8,19 @@ interface HeatMapGridProps {
 
 const statusConfig = {
   implemented: {
-    bg: 'bg-emerald-100',
-    text: 'text-emerald-800',
-    dot: 'bg-emerald-500',
-    label: 'Implemented',
+    bg: 'bg-emerald-500',
+    text: 'text-white',
+    label: 'Compliant',
   },
   partial: {
-    bg: 'bg-amber-100',
-    text: 'text-amber-800',
-    dot: 'bg-amber-500',
-    label: 'Partial',
+    bg: 'bg-amber-400',
+    text: 'text-white',
+    label: 'In-Progress',
   },
   missing: {
-    bg: 'bg-red-100',
-    text: 'text-red-800',
-    dot: 'bg-red-500',
-    label: 'Missing',
+    bg: 'bg-red-500',
+    text: 'text-white',
+    label: 'NC',
   },
 };
 
@@ -36,7 +33,7 @@ export function HeatMapGrid({ clauses }: HeatMapGridProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 p-4">
       {clauses.map((clause) => {
         const config = statusConfig[clause.status];
         
@@ -44,20 +41,21 @@ export function HeatMapGrid({ clauses }: HeatMapGridProps) {
           <div
             key={clause.clauseId}
             onClick={() => handleClauseClick(clause)}
-            className="p-4 border border-slate-200 rounded-lg hover:shadow-md transition-shadow cursor-pointer"
+            className={cn(
+              "w-28 h-24 rounded-lg border-2 border-slate-300 cursor-pointer transition-all duration-200",
+              "hover:scale-105 hover:shadow-lg hover:border-slate-400",
+              "flex flex-col items-center justify-center p-2 text-center",
+              config.bg,
+              config.text
+            )}
+            style={{ width: '110px', height: '90px' }}
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-slate-900">{clause.label}</span>
-              <span className={cn(
-                "inline-flex items-center px-2 py-1 rounded-full text-xs font-medium",
-                config.bg,
-                config.text
-              )}>
-                <span className={cn("w-1.5 h-1.5 rounded-full mr-1", config.dot)}></span>
-                {config.label}
-              </span>
+            <div className="text-xs font-bold mb-1 leading-tight">
+              {clause.clauseId}
             </div>
-            <p className="text-xs text-slate-600">{clause.clauseId}</p>
+            <div className="text-xs font-medium leading-tight overflow-hidden">
+              {clause.label.length > 20 ? clause.label.substring(0, 18) + '...' : clause.label}
+            </div>
           </div>
         );
       })}

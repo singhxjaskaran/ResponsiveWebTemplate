@@ -84,22 +84,29 @@ export function EvidenceDrawer() {
                 </p>
               </div>
 
-              {selectedClause.evidence && (
-                <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">
-                    Evidence File
-                  </label>
-                  <div className="bg-slate-50 p-3 rounded-md">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Evidence File
+                </label>
+                <div className="bg-slate-50 p-3 rounded-md">
+                  {selectedClause.evidence ? (
+                    <>
+                      <div className="flex items-center space-x-2">
+                        <FileText className="w-4 h-4 text-slate-500" />
+                        <span className="text-sm font-medium">{selectedClause.evidence}</span>
+                      </div>
+                      <p className="text-xs text-slate-600 mt-1">
+                        Last modified: 2024-12-01
+                      </p>
+                    </>
+                  ) : (
                     <div className="flex items-center space-x-2">
-                      <FileText className="w-4 h-4 text-slate-500" />
-                      <span className="text-sm font-medium">{selectedClause.evidence}</span>
+                      <FileText className="w-4 h-4 text-slate-400" />
+                      <span className="text-sm text-slate-500 italic">Not attached</span>
                     </div>
-                    <p className="text-xs text-slate-600 mt-1">
-                      Last modified: 2024-12-01
-                    </p>
-                  </div>
+                  )}
                 </div>
-              )}
+              </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">

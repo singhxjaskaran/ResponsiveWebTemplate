@@ -9,6 +9,7 @@ export const reports = pgTable("reports", {
   date: text("date").notNull(),
   executiveNarrative: jsonb("executive_narrative").notNull(),
   pillarScores: jsonb("pillar_scores").notNull(),
+  controlStatus: jsonb("control_status").notNull(),
   clauses: jsonb("clauses").notNull(),
   quickWins: jsonb("quick_wins").notNull(),
   riskCost: jsonb("risk_cost").notNull(),
@@ -50,6 +51,11 @@ export interface ExecutiveNarrative {
 export interface PillarScore {
   name: string;
   score: number;
+}
+
+export interface ControlStatus {
+  name: string;
+  percentage: number;
 }
 
 export interface Clause {

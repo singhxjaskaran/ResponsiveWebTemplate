@@ -13,13 +13,32 @@
     { "name": "Cloud-Native App Security", "score": 3 },
     { "name": "Infra Security & SecOps", "score": 2 }
   ],
+  "controlStatus": [
+    { "name": "Identify Controls Status", "percentage": 0 },
+    { "name": "Protect Controls Status", "percentage": 19.2 },
+    { "name": "Detect Controls Status", "percentage": 38.5 },
+    { "name": "Respond Controls Status", "percentage": 57.7 },
+    { "name": "Recover Controls Status", "percentage": 76.9 }
+  ],
   "clauses": [
-    { "clauseId": "MeitY-DC-TierIII", "label": "Tier III Indian DC", "status": "implemented", "evidence": "aws-asset-123.pdf" },
-    { "clauseId": "CERT-IN-VAPT", "label": "CERT-In VAPT audit", "status": "partial", "evidence": "zap-scan-456.html" },
-    { "clauseId": "Privacy-Opt-Out", "label": "Opt-out consent workflow", "status": "missing", "evidence": null },
-    { "clauseId": "Data-Encryption", "label": "Data Encryption at Rest", "status": "implemented", "evidence": "encryption-config.json" },
-    { "clauseId": "Access-Control", "label": "Multi-Factor Authentication", "status": "partial", "evidence": "mfa-config.yaml" },
-    { "clauseId": "Backup-Recovery", "label": "Backup & Recovery", "status": "missing", "evidence": null }
+    { "clauseId": "MeitY-DC", "label": "Tier III Indian DC", "status": "implemented", "evidence": "aws-asset-123.pdf" },
+    { "clauseId": "CERT-IN", "label": "CERT-In VAPT audit", "status": "partial", "evidence": "zap-scan-456.html" },
+    { "clauseId": "Privacy", "label": "Opt-out consent", "status": "missing", "evidence": null },
+    { "clauseId": "Encrypt", "label": "Data Encryption", "status": "implemented", "evidence": "encryption-config.json" },
+    { "clauseId": "MFA", "label": "Multi-Factor Auth", "status": "partial", "evidence": "mfa-config.yaml" },
+    { "clauseId": "Backup", "label": "Backup & Recovery", "status": "missing", "evidence": null },
+    { "clauseId": "IAM", "label": "Identity Management", "status": "implemented", "evidence": "iam-policies.json" },
+    { "clauseId": "Monitor", "label": "Security Monitoring", "status": "partial", "evidence": "cloudwatch-logs.json" },
+    { "clauseId": "Incident", "label": "Incident Response", "status": "missing", "evidence": null },
+    { "clauseId": "Patch", "label": "Patch Management", "status": "implemented", "evidence": "patch-report.pdf" },
+    { "clauseId": "Network", "label": "Network Security", "status": "partial", "evidence": "vpc-config.json" },
+    { "clauseId": "Audit", "label": "Audit Logging", "status": "implemented", "evidence": "audit-trail.json" },
+    { "clauseId": "Compliance", "label": "Compliance Check", "status": "missing", "evidence": null },
+    { "clauseId": "RBAC", "label": "Role-Based Access", "status": "implemented", "evidence": "rbac-config.yaml" },
+    { "clauseId": "Crypto", "label": "Cryptographic Keys", "status": "partial", "evidence": "key-management.json" },
+    { "clauseId": "SIEM", "label": "Security Analytics", "status": "missing", "evidence": null },
+    { "clauseId": "Vuln", "label": "Vulnerability Scan", "status": "implemented", "evidence": "vuln-report.pdf" },
+    { "clauseId": "DLP", "label": "Data Loss Prevention", "status": "partial", "evidence": "dlp-config.json" }
   ],
   "quickWins": [
     { "id": 1, "action": "Enable GuardDuty org-wide", "effort": "2 days", "owner": "Cloud Ops", "value": "↓ 8% critical-risk exposure" },

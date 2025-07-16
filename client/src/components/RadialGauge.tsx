@@ -3,90 +3,87 @@ import { motion } from 'framer-motion';
 
 interface RadialGaugeProps {
   title: string;
-  score: number;
+  percentage: number;
 }
 
-const colorMap = {
-  1: { bg: 'bg-slate-100', text: 'text-slate-800', ring: 'stroke-slate-400', label: 'Initial' },
-  2: { bg: 'bg-red-100', text: 'text-red-800', ring: 'stroke-red-500', label: 'Repeatable' },
-  3: { bg: 'bg-amber-100', text: 'text-amber-800', ring: 'stroke-amber-500', label: 'Defined' },
-  4: { bg: 'bg-blue-100', text: 'text-blue-800', ring: 'stroke-blue-500', label: 'Managed' },
-  5: { bg: 'bg-emerald-100', text: 'text-emerald-800', ring: 'stroke-emerald-500', label: 'Optimized' },
+const getColor = (percentage: number) => {
+  if (percentage === 0) return '#3b82f6'; // blue
+  if (percentage <= 25) return '#ef4444'; // red
+  if (percentage <= 50) return '#f97316'; // orange
+  if (percentage <= 75) return '#f59e0b'; // amber
+  return '#10b981'; // emerald
 };
 
-const tooltipMap = {
-  1: 'Initial - Ad hoc processes with limited documentation',
-  2: 'Repeatable - Basic processes with some automation',
-  3: 'Defined - Documented processes with standard procedures',
-  4: 'Managed - Quantitatively managed with metrics',
-  5: 'Optimized - Continuously improving processes',
-};
-
-export function RadialGauge({ title, score }: RadialGaugeProps) {
+export function RadialGauge({ title, percentage }: RadialGaugeProps) {
   const [showTooltip, setShowTooltip] = useState(false);
-  const colors = colorMap[score as keyof typeof colorMap];
-  const percentage = (score / 5) * 100;
-  const circumference = 2 * Math.PI * 50;
+  const color = getColor(percentage);
+  const radius = 45;
+  const circumference = 2 * Math.PI * radius;
   const strokeDasharray = circumference;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   return (
-    <div className="text-center">
-      <div className="relative w-40 h-40 mx-auto mb-4">
+    <div className="text-center bg-white rounded-lg p-6 shadow-sm border border-slate-200">
+      <h3 className="text-sm font-semibold text-slate-700 mb-4">{title}</h3>
+      
+      <div className="relative w-32 h-32 mx-auto mb-4">
         <div 
           className="relative cursor-pointer"
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
         >
           <svg className="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
-            {/* Background circle */}
+            {/* Background arc */}
             <circle
               cx="60"
               cy="60"
-              r="50"
+              r={radius}
               fill="none"
-              stroke="#f1f5f9"
-              strokeWidth="8"
+              stroke="#e2e8f0"
+              strokeWidth="6"
             />
-            {/* Progress circle */}
+            {/* Progress arc */}
             <motion.circle
               cx="60"
               cy="60"
-              r="50"
+              r={radius}
               fill="none"
-              stroke="currentColor"
-              strokeWidth="8"
+              stroke={color}
+              strokeWidth="6"
               strokeLinecap="round"
-              className={colors.ring}
               initial={{ strokeDashoffset: circumference }}
               animate={{ strokeDashoffset }}
-              transition={{ duration: 1, delay: 0.5 }}
+              transition={{ duration: 1, delay: 0.2 }}
               style={{
                 strokeDasharray,
               }}
             />
+            {/* Needle indicator */}
+            <g transform={`rotate(${(percentage / 100) * 180 - 90} 60 60)`}>
+              <circle cx="60" cy="60" r="3" fill={color} />
+              <line
+                x1="60"
+                y1="60"
+                x2="60"
+                y2="20"
+                stroke={color}
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </g>
           </svg>
-          
-          {/* Score text */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-2xl font-bold text-slate-900">{score}</span>
-          </div>
           
           {/* Tooltip */}
           {showTooltip && (
-            <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-slate-900 text-white text-sm rounded-md shadow-lg max-w-xs z-10">
-              {tooltipMap[score as keyof typeof tooltipMap]}
+            <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-slate-900 text-white text-sm rounded-md shadow-lg max-w-xs z-10 whitespace-nowrap">
+              {title}: {percentage}%
               <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-slate-900"></div>
             </div>
           )}
         </div>
       </div>
       
-      <h3 className="font-semibold text-slate-900 mb-2">{title}</h3>
-      <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${colors.bg} ${colors.text}`}>
-        <span className={`w-2 h-2 ${colors.ring.replace('stroke', 'bg')} rounded-full mr-2`}></span>
-        Level {score} - {colors.label}
-      </div>
+      <div className="text-2xl font-bold text-slate-900 mb-1">{percentage}%</div>
     </div>
   );
 }
