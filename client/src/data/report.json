@@ -1,0 +1,41 @@
+{
+  "id": 1,
+  "title": "Cloud Security Assessment Report",
+  "date": "December 2024",
+  "executiveNarrative": {
+    "mandateContext": "Following the directive from the Board of Directors, we conducted a comprehensive cloud security assessment across all production environments. This assessment aligns with regulatory requirements including CERT-In guidelines and MeitY data center specifications.",
+    "discoveredPosture": "Our analysis reveals a mixed security posture with strong foundations in cloud governance (Level 3) but significant gaps in DevSecOps integration (Level 2). Critical vulnerabilities identified in 23% of deployed workloads require immediate attention.",
+    "leadershipImplications": "Immediate action required on 10 quick wins that can reduce critical risk exposure by 42%. Projected audit penalty exposure of ₹1.2 Cr can be mitigated through strategic security investments totaling ₹45 L over 6 months."
+  },
+  "pillarScores": [
+    { "name": "Cloud Compliance & Governance", "score": 3 },
+    { "name": "DevSecOps & SDLC", "score": 2 },
+    { "name": "Cloud-Native App Security", "score": 3 },
+    { "name": "Infra Security & SecOps", "score": 2 }
+  ],
+  "clauses": [
+    { "clauseId": "MeitY-DC-TierIII", "label": "Tier III Indian DC", "status": "implemented", "evidence": "aws-asset-123.pdf" },
+    { "clauseId": "CERT-IN-VAPT", "label": "CERT-In VAPT audit", "status": "partial", "evidence": "zap-scan-456.html" },
+    { "clauseId": "Privacy-Opt-Out", "label": "Opt-out consent workflow", "status": "missing", "evidence": null },
+    { "clauseId": "Data-Encryption", "label": "Data Encryption at Rest", "status": "implemented", "evidence": "encryption-config.json" },
+    { "clauseId": "Access-Control", "label": "Multi-Factor Authentication", "status": "partial", "evidence": "mfa-config.yaml" },
+    { "clauseId": "Backup-Recovery", "label": "Backup & Recovery", "status": "missing", "evidence": null }
+  ],
+  "quickWins": [
+    { "id": 1, "action": "Enable GuardDuty org-wide", "effort": "2 days", "owner": "Cloud Ops", "value": "↓ 8% critical-risk exposure" },
+    { "id": 2, "action": "Implement mandatory MFA for admin accounts", "effort": "1 day", "owner": "Security Team", "value": "↓ 12% privilege escalation risk" },
+    { "id": 3, "action": "Enable CloudTrail across all regions", "effort": "4 hours", "owner": "DevOps", "value": "↑ 100% audit trail coverage" },
+    { "id": 4, "action": "Configure Security Hub centralized dashboard", "effort": "1 day", "owner": "Security Team", "value": "↓ 35% MTTR for incidents" },
+    { "id": 5, "action": "Implement automated vulnerability scanning", "effort": "3 days", "owner": "DevSecOps", "value": "↓ 60% unpatched vulnerabilities" }
+  ],
+  "riskCost": {
+    "auditPenalty": "₹ 1.2 Cr",
+    "breachExposure": "₹ 4.8 Cr",
+    "costOptimisation": "₹ 32 L/yr"
+  },
+  "methodology": {
+    "scanners": ["OWASP ZAP v2.14.0", "kics v1.8", "Trivy v0.47.0"],
+    "scripts": ["evidence-pull.sh", "checksum.py"],
+    "checksumList": ["sha256:a1b2c3d4e5f6789012345678901234567890abcdef", "sha256:f6e5d4c3b2a1098765432109876543210987fedcba"]
+  }
+}
